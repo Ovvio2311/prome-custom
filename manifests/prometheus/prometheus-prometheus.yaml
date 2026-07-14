@@ -10,15 +10,28 @@ metadata:
   name: k8s
   namespace: monitoring
 spec:
+  retention: 30d
+  retentionSize: 30GiB
+  scrapeInterval: 30s
+  externalUrl: http://prometheus-k8s.monitoring.svc:9090/uat-prometheus
+  routePrefix: /uat-prometheus
+  #externalUrl: http://prometheus-k8s.monitoring.svc:9090/uat-prometheus
   alerting:
     alertmanagers:
     - apiVersion: v2
       name: alertmanager-main
       namespace: monitoring
       port: web
+  storage:
+    volumeClaimTemplate:
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 75Gi
   enableFeatures: []
   externalLabels: {}
-  image: quay.io/prometheus/prometheus:v2.41.0
+  image: sls2.registry.k8s:5000/prometheus-grafana/prometheus:v2.41.0
   nodeSelector:
     kubernetes.io/os: linux
   podMetadata:
@@ -38,10 +51,13 @@ spec:
       memory: 400Mi
   ruleNamespaceSelector: {}
   ruleSelector: {}
+  additionalScrapeConfigs:
+    name: additional-scrape-configs
+    key: prometheus-additional.yaml
   securityContext:
-    fsGroup: 2000
+    fsGroup: 1162
     runAsNonRoot: true
-    runAsUser: 1000
+    runAsUser: 1162
   serviceAccountName: prometheus-k8s
   serviceMonitorNamespaceSelector: {}
   serviceMonitorSelector: {}
