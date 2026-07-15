@@ -13,6 +13,7 @@ spec:
   endpoints:
   - interval: 30s
     port: web
+    path: /uat-prometheus/metrics
   - interval: 30s
     port: reloader-web
   selector:

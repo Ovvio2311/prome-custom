@@ -1,0 +1,4 @@
+- job_name: "nacos"
+  metrics_path: '/nacos/actuator/prometheus'
+  static_configs:
+          - targets: ["a2-uti-nacos-0.a2-uti-nacos-headless.a2-uti:8848","a2-uti-nacos-1.a2-uti-nacos-headless.a2-uti:8848","a2-uti-nacos-2.a2-uti-nacos-headless.a2-uti:8848"]

@@ -10,13 +10,16 @@ metadata:
   name: alertmanager-main
   namespace: monitoring
 spec:
+  type: NodePort
   ports:
   - name: web
     port: 9093
     targetPort: web
+    nodePort: 31400
   - name: reloader-web
     port: 8080
     targetPort: reloader-web
+    nodePort: 31500
   selector:
     app.kubernetes.io/component: alert-router
     app.kubernetes.io/instance: main

@@ -10,8 +10,9 @@ metadata:
   name: main
   namespace: monitoring
 spec:
-  alertmanagerConfigSelector: {}
-  image: quay.io/prometheus/alertmanager:v0.33.0
+  image: sls2.registry.k8s:5000/prometheus-grafana/alertmanager:v0.33.0
+  externalUrl: http://127.0.0.1/uat-alerts
+  routePrefix: /uat-alerts
   nodeSelector:
     kubernetes.io/os: linux
   podMetadata:
